@@ -2,7 +2,7 @@
 
 A tactical coaching addon in development for **Tales of Maj’Eyal (ToME) 1.7.6**.
 
-I’m building Coach Log to make challenging encounters easier to understand without taking control away from the player. My goal is a separate, automatically updating in-game log that highlights relevant threats and opportunities, so you can make informed decisions while learning the game.
+Coach Log is designed to make challenging encounters easier to understand while preserving player control. Its planned in-game log will automatically highlight relevant threats and tactical opportunities, supporting informed decision-making and a better understanding of game mechanics.
 
 > **Development status:** Early prototype. The game-state collector is implemented, but the coaching rules and in-game log interface are not yet available. This is not a playable release of the addon.
 
@@ -53,6 +53,6 @@ The generated `tome-coach-log.teaa` is a development artifact, not a working Coa
 
 ## Roadmap and contributions
 
-See [development notes](docs/development.md) for the architecture and planned milestones. If you find a bug or have a suggestion, feel free to open a GitHub issue. Please include your game version, a description of the situation, and reproducible steps where possible. Avoid sharing personal information or private save files.
+See [development notes](docs/development.md) for the architecture and planned milestones. Bug reports and feature suggestions are welcome through GitHub Issues. Reports should include the game version, a description of the situation, and steps to reproduce the issue where applicable. Personal information and private save files should not be included.
 
 Coach Log is an independent community project, not an official Tales of Maj’Eyal addon or product of the game's developers.

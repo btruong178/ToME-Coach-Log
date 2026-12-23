@@ -2,7 +2,7 @@
 
 ## Architecture
 
-Coach Log is being designed as a collection of small, independent components:
+Coach Log follows a modular architecture with defined responsibilities:
 
 | Component | Responsibility | Status |
 |---|---|---|
@@ -26,4 +26,4 @@ The collector lives in `tome-coach-log/data/collector.lua`. It uses rendered fie
 
 Run `lua tests/test_collector.lua` from the repository root. The fixture exercises synthetic player and enemy data, resource projections, cooldowns, effects, visible hazards and log messages. Passing a synthetic test does not establish live-game compatibility. The current addon has no gameplay hook or user interface.
 
-When working on rules, prefer incremental tests against plain Lua snapshots rather than relying on a live game for every test. Any integration tests should use isolated disposable saves. No automated player actions, save edits, network calls, hidden creature scanning, or validation bypasses should be introduced.
+Rule development prioritizes incremental tests against plain Lua snapshots to minimize reliance on live gameplay. Integration testing requires isolated, disposable saves. No automated player actions, save edits, network calls, hidden creature scanning, or validation bypasses should be introduced.
