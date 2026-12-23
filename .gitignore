@@ -1,0 +1,5 @@
+*.teaa
+__pycache__/
+*.pyc
+.DS_Store
+battlefield-*.json
