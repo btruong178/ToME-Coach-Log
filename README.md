@@ -1,4 +1,4 @@
-![ToME Coach Log](docs/assets/banner.svg)
+![ToME Coach Log](assets/banner.svg)
 
 ![Lua](https://img.shields.io/badge/Lua-5.1-2C2D72?style=for-the-badge&logo=lua&logoColor=white)
 ![LuaJIT](https://img.shields.io/badge/LuaJIT-2.1-2C2D72?style=for-the-badge)
@@ -17,6 +17,7 @@ Coach Log is designed to make challenging encounters easier to understand while 
 - [Planned features](#planned-features)
 - [Design principles](#design-principles)
 - [Current implementation](#current-implementation)
+- [Architecture](#architecture)
 - [Development setup](#development-setup)
   - [Prerequisites](#prerequisites)
   - [Clone the project](#clone-the-project)
@@ -28,6 +29,8 @@ Coach Log is designed to make challenging encounters easier to understand while 
   - [4. Build and install the addon](#4-build-and-install-the-addon)
   - [5. Workflow Loop](#5-workflow-loop)
 - [Roadmap and contributions](#roadmap-and-contributions)
+  - [Milestones](#milestones)
+  - [Contributions](#contributions)
 
 ## Planned features
 
@@ -39,11 +42,25 @@ Coach Log is designed to make challenging encounters easier to understand while 
 
 ## Design principles
 
-Coach Log is intended to be informational and read-only. It will use deterministic Lua rules rather than external AI services. It will not automate player actions, alter combat, modify saves, send game data over a network, or intentionally reveal hidden enemies. Provides information only in the scope of what the player can see. Anything this tool is able to do should be replicable by a player manually.
+Coach Log is intended to be informational and read-only. It will use deterministic Lua rules rather than external AI services. It will not automate player actions, alter combat, modify saves, send game data over a network, or intentionally reveal hidden enemies. Provides information only in the scope of what the player can see. Anything this tool is able to do should be replicable by a player manually. No validation bypasses or hidden creature scanning should be introduced.
 
 ## Current implementation
 
 The Lua collector returns an in-memory snapshot of player stats and resources, visible actors, talents and cooldowns, timed effects, visible hazards, and recent game log messages. The collector has a synthetic test fixture and a packaging script. Live-game compatibility, visibility behavior, and performance still need verification.
+
+## Architecture
+
+Coach Log follows a modular architecture with defined responsibilities:
+
+| Component | Responsibility | Status |
+|---|---|---|
+| Collector | Read relevant game state into a plain Lua snapshot. | Prototype |
+| Rules | Evaluate snapshots and return evidence-based tactical alerts. | Planned |
+| Deduplication | Emit new or changed alerts and reset state across runs and zones. | Planned |
+| Log interface | Present an automatically updating separate in-game log. | Planned |
+| Settings | Let players select categories, severity, enemy rank, and detail. | Planned |
+
+The collector lives in `tome-coach-log/data/collector.lua`. It uses rendered field of view and existing visibility information rather than making new perception checks. Its visibility handling still requires verification against the live game. Dynamic talent getters must also be checked to ensure they do not change game state.
 
 ## Development setup
 
@@ -105,6 +122,8 @@ luajit tests/test_collector.lua
 ```
 
 The runner defaults to LuaJIT. To use a standard Lua 5.1 interpreter instead, append `--lua lua` to the runner command.
+
+Tests use synthetic Lua snapshots; passing them does not establish live-game compatibility. Validate rendered visibility, dynamic talent getters, save integrity, and compatibility using only isolated, disposable offline characters.
 
 **Build the addon archive only**
 
@@ -295,6 +314,16 @@ Steps 1–3 of the initial setup do not need to be repeated unless the developme
 
 ## Roadmap and contributions
 
-See [development notes](docs/development.md) for the architecture and planned milestones. Bug reports and feature suggestions are welcome through GitHub Issues. Reports should include the game version, a description of the situation, and steps to reproduce the issue where applicable. Personal information and private save files should not be included.
+### Milestones
+
+1. Validate the collector in ToME 1.7.6 using disposable offline characters. Cover rendered field of view, blindness, invisibility, stealth, talent information, and turn transitions.
+2. Implement pure Lua rules and synthetic fixtures for crowd control and emergency defense. Each alert should include a stable ID, severity, message, and supporting evidence. Distinguish observed facts from recommendations; a ready cooldown does not prove actual usability.
+3. Implement change-based deduplication and run/zone resets. Test warnings about unexplained incoming damage without identifying a hidden attacker.
+4. Build a separate log panel using supported T-Engine interface APIs. Refresh on relevant state changes and minimize frame overhead while preserving normal game behavior. Add user-configurable alert filters.
+5. Verify performance, visibility, save integrity, and compatibility on disposable characters. Publish through the official addon system and confirm online validation before recommending it for valued characters.
+
+### Contributions
+
+Bug reports and feature suggestions are welcome through GitHub Issues. Reports should include the game version, a description of the situation, and steps to reproduce the issue where applicable. Personal information and private save files should not be included.
 
 Coach Log is an independent community project, not an official Tales of Maj’Eyal addon or product of the game's developers.
