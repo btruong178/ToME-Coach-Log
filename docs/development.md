@@ -24,6 +24,6 @@ The collector lives in `tome-coach-log/data/collector.lua`. It uses rendered fie
 
 ## Testing guidelines
 
-Run `lua tests/test_collector.lua` from the repository root. The fixture exercises synthetic player and enemy data, resource projections, cooldowns, effects, visible hazards and log messages. Passing a synthetic test does not establish live-game compatibility. The current addon has no gameplay hook or user interface.
+Run the complete test suite from the repository root using the [development commands](../README.md#development-commands). The runner automatically discovers standalone `test_*.lua` files in `tests/` and its subdirectories. Add new test files using that convention. The collector fixture exercises synthetic player and enemy data, resource projections, cooldowns, effects, visible hazards and log messages. Passing a synthetic test does not establish live-game compatibility. The current addon has no gameplay hook or user interface.
 
 Rule development prioritizes incremental tests against plain Lua snapshots to minimize reliance on live gameplay. Integration testing requires isolated, disposable saves. No automated player actions, save edits, network calls, hidden creature scanning, or validation bypasses should be introduced.
