@@ -17,10 +17,10 @@ Coach Log is designed to make challenging encounters easier to understand while 
 - [Planned features](#planned-features)
 - [Design principles](#design-principles)
 - [Current implementation](#current-implementation)
-- [Architecture](#architecture)
 - [Development setup](#development-setup)
   - [Prerequisites](#prerequisites)
   - [Clone the project](#clone-the-project)
+  - [Recommended VS Code setup](#recommended-vs-code-setup)
   - [Development commands](#development-commands)
 - [Recommended Isolated Development Workflow (Windows)](#recommended-isolated-development-workflow-windows)
   - [1. Create a dedicated game directory](#1-create-a-dedicated-game-directory)
@@ -28,9 +28,7 @@ Coach Log is designed to make challenging encounters easier to understand while 
   - [3. Register the separate installation](#3-register-the-separate-installation)
   - [4. Build and install the addon](#4-build-and-install-the-addon)
   - [5. Workflow Loop](#5-workflow-loop)
-- [Roadmap and contributions](#roadmap-and-contributions)
-  - [Milestones](#milestones)
-  - [Contributions](#contributions)
+- [Contributions](#contributions)
 
 ## Planned features
 
@@ -47,21 +45,6 @@ Coach Log is intended to be informational and read-only. It will use determinist
 ## Current implementation
 
 The Lua collector returns an in-memory snapshot of player stats and resources, visible actors, talents and cooldowns, timed effects, visible hazards, and recent game log messages. The collector has a synthetic test fixture and a packaging script. Live-game compatibility, visibility behavior, and performance still need verification.
-
-## Architecture
-
-Coach Log follows a modular architecture with defined responsibilities:
-
-| Component | Responsibility | Status |
-|---|---|---|
-| Collector | Read relevant game state into a plain Lua snapshot. | Prototype |
-| Rules | Evaluate snapshots and return evidence-based tactical alerts. | Planned |
-| Deduplication | Emit new or changed alerts and reset state across runs and zones. | Planned |
-| Log interface | Present an automatically updating separate in-game log. | Planned |
-| Settings | Let players select categories, severity, enemy rank, and detail. | Planned |
-
-The collector lives in `tome-coach-log/data/collector.lua`. It uses rendered field of view and existing visibility information rather than making new perception checks. Its visibility handling still requires verification against the live game. Dynamic talent getters must also be checked to ensure they do not change game state.
-
 ## Development setup
 
 ### Prerequisites
@@ -74,7 +57,7 @@ The collector lives in `tome-coach-log/data/collector.lua`. It uses rendered fie
 | [PowerShell](https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-windows) (Windows only) | Required for the recommended isolated Windows development workflow, including registration and installation. Windows PowerShell 5.1 is built in; PowerShell 7 is optional. |
 | [Tales of Maj'Eyal](https://te4.org/) 1.7.6 | A separate installation and user-data profile are required for live integration testing. |
 
-No pip or LuaRocks packages are required. A code editor with Lua language support (such as VS Code with Lua Language Server) is recommended but optional.
+No pip or LuaRocks packages are required. VS Code is recommended; any editor can be used.
 
 Verify that the development tools are available on Windows:
 
@@ -94,6 +77,19 @@ Run these commands once to create a local copy of the repository:
 git clone https://github.com/btruong178/ToME-Coach-Log.git
 cd ToME-Coach-Log
 ```
+
+### Recommended VS Code setup
+
+Install [Visual Studio Code](https://code.visualstudio.com/) and open the cloned repository folder (run `code .` from the repository root if the VS Code CLI is installed). Install the workspace-recommended extensions when VS Code prompts, or search for them in the Extensions view:
+
+| Extension | Purpose |
+| --- | --- |
+| [Lua (Lua Language Server)](https://marketplace.visualstudio.com/items?itemName=sumneko.lua) | Lua completion, diagnostics, hover documentation, and navigation. |
+| [StyLua](https://marketplace.visualstudio.com/items?itemName=JohnnyMorganz.stylua) | Consistent Lua formatting using the repository's StyLua configuration. |
+| [Python](https://marketplace.visualstudio.com/items?itemName=ms-python.python) (optional) | Edit and debug the Python development scripts. |
+| [PowerShell](https://marketplace.visualstudio.com/items?itemName=ms-vscode.PowerShell) (optional) | PowerShell language support for the Windows development workflow. |
+
+Once StyLua is installed, Lua files are automatically formatted when saved in this workspace. The repository includes the formatting configuration, so no additional setup or formatting commands are required.
 
 ### Development commands
 
@@ -312,17 +308,7 @@ Once the isolated development environment is set up, repeat this workflow whenev
 
 Steps 1–3 of the initial setup do not need to be repeated unless the development installation or profile location changes.
 
-## Roadmap and contributions
-
-### Milestones
-
-1. Validate the collector in ToME 1.7.6 using disposable offline characters. Cover rendered field of view, blindness, invisibility, stealth, talent information, and turn transitions.
-2. Implement pure Lua rules and synthetic fixtures for crowd control and emergency defense. Each alert should include a stable ID, severity, message, and supporting evidence. Distinguish observed facts from recommendations; a ready cooldown does not prove actual usability.
-3. Implement change-based deduplication and run/zone resets. Test warnings about unexplained incoming damage without identifying a hidden attacker.
-4. Build a separate log panel using supported T-Engine interface APIs. Refresh on relevant state changes and minimize frame overhead while preserving normal game behavior. Add user-configurable alert filters.
-5. Verify performance, visibility, save integrity, and compatibility on disposable characters. Publish through the official addon system and confirm online validation before recommending it for valued characters.
-
-### Contributions
+## Contributions
 
 Bug reports and feature suggestions are welcome through GitHub Issues. Reports should include the game version, a description of the situation, and steps to reproduce the issue where applicable. Personal information and private save files should not be included.
 

@@ -1,0 +1,9 @@
+{
+  "[lua]": {
+    "editor.defaultFormatter": "JohnnyMorganz.stylua",
+    "editor.formatOnSave": true
+  },
+  "stylua.searchBinaryInPATH": true,
+  "stylua.targetReleaseVersion": "v2.7.0",
+  "stylua.verify": true
+}
