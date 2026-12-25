@@ -36,14 +36,14 @@ assert(collector.capture({}) == nil)
 scenario.map.finished = false
 assert(collector.capture(scenario.game_state) == nil, "unfinished map")
 assert(scenario.perception_calls() == 0, "never make fresh perception checks")
--- Exercise the default T-Engine mount path using a virtual-to-disk test loader.
--- The engine itself provides virtual loadfile; standalone Lua does not.
+-- The single-file collector does not depend on a virtual module loader.
 local engine_entry = assert(loadfile("tome-coach-log/data/collector.lua"))
 local engine_environment = setmetatable({
-  loadfile = function(path)
-    local relative_path =
-      assert(path:match("^/data%-coach%-log/(.+)$"), "expected addon mount path")
-    return loadfile("tome-coach-log/data/" .. relative_path)
+  loadfile = function()
+    error("collector must not load another file")
+  end,
+  require = function()
+    error("collector must not require another module")
   end,
 }, { __index = _G })
 setfenv(engine_entry, engine_environment)

@@ -1,6 +1,32 @@
 -- Pure Lua helpers: handle optional engine metadata conservatively.
+-- Inspect local functions only in tests, without adding test hooks to the addon.
 local support = dofile("tests/support/load_addon.lua")
-local read = support.load_module("snapshot_values")
+local collector = support.load_collector()
+
+local function get_local_function(owner, expected_name)
+  local index = 1
+  while true do
+    local name, value = debug.getupvalue(owner, index)
+    if not name then
+      error("Missing local helper: " .. expected_name)
+    end
+    if name == expected_name then
+      assert(type(value) == "function", expected_name .. " is not a function")
+      return value
+    end
+    index = index + 1
+  end
+end
+
+local collect_actor = get_local_function(collector.capture, "collect_actor")
+local collect_stats = get_local_function(collect_actor, "collect_stats")
+local read = {
+  primitive_value = get_local_function(collector.capture, "primitive_value"),
+  plain_text = get_local_function(collector.capture, "plain_text"),
+  call_method = get_local_function(collect_stats, "call_method"),
+  pick_fields = get_local_function(collect_stats, "pick_fields"),
+  copy_values = get_local_function(collect_stats, "copy_values"),
+}
 
 assert(read.primitive_value(false) == false and read.primitive_value(0) == 0)
 assert(read.primitive_value({}) == nil and read.primitive_value(function() end) == nil)
